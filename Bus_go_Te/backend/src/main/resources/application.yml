@@ -1,0 +1,117 @@
+spring:
+  application:
+    name: busgo-backend
+
+  profiles:
+    active: dev
+
+  # JPA & Hibernate Configuration
+  jpa:
+    hibernate:
+      ddl-auto: validate        # Use Flyway for migrations
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        use_sql_comments: true
+    open-in-view: false
+
+  # Flyway Migration
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    locations: classpath:db/migration
+    validate-on-migrate: true
+
+  # Servlet Configuration
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+      enabled: true
+
+  # Jackson Configuration
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+      fail-on-empty-beans: false
+    deserialization:
+      fail-on-unknown-properties: false
+    time-zone: Asia/Ho_Chi_Minh
+    default-property-inclusion: non_null
+
+# Server Configuration
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+  error:
+    include-message: always
+    include-binding-errors: always
+    include-stacktrace: on_param
+    include-exception: false
+
+# JWT Configuration
+jwt:
+  secret: BusGoSecretKey2024VeryLongSecretKeyForJWTTokenGenerationAndValidation256Bits
+  access-token-expiration: 900000        # 15 minutes (in milliseconds)
+  refresh-token-expiration: 604800000    # 7 days (in milliseconds)
+  token-prefix: Bearer
+  header-string: Authorization
+
+# Application Configuration
+app:
+  name: BusGo
+  version: 1.0.0
+  timezone: Asia/Ho_Chi_Minh
+
+  # Seat Hold Configuration
+  seat-hold-timeout: 900000              # 15 minutes (in milliseconds)
+
+  # OTP Configuration
+  otp:
+    expiration: 300000                   # 5 minutes (in milliseconds)
+    length: 6
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.busgo: DEBUG
+    org.springframework.web: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/busgo.log
+    max-size: 10MB
+    max-history: 30
+
+# SpringDoc OpenAPI Configuration (Swagger)
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+    tags-sorter: alpha
+    operations-sorter: alpha
+  show-actuator: true
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when-authorized
+  metrics:
+    export:
+      prometheus:
+        enabled: true
