@@ -6,6 +6,23 @@
 
 **Cấu trúc dự án**: Monorepo - Backend và Android App trong cùng 1 repository
 
+## Chiến lược phát triển theo độ ưu tiên
+
+### Giai đoạn 1: Customer App (Ưu tiên cao nhất) ⭐⭐⭐
+- **Platform:** Android App
+- **Mục tiêu:** Cho phép khách hàng tìm kiếm, đặt vé và quản lý chuyến đi
+- **Timeline:** Phase 1-7 (Core MVP)
+
+### Giai đoạn 2: Driver App (Ưu tiên thứ hai) ⭐⭐
+- **Platform:** Android App
+- **Mục tiêu:** Hỗ trợ tài xế cập nhật vị trí, quản lý chuyến đi, check-in hành khách
+- **Timeline:** Phase 8 (Song song với Operator Dashboard)
+
+### Giai đoạn 3: Operator & Admin Dashboard (Ưu tiên thứ ba) ⭐
+- **Platform:** Web Dashboard (React/Vue hoặc Spring MVC + Thymeleaf)
+- **Mục tiêu:** Quản lý hệ thống cho nhà xe và admin
+- **Timeline:** Phase 9-10
+
 ## Công nghệ sử dụng
 
 ### Backend (Java)
@@ -191,7 +208,7 @@ Bus_go_app_java/                           # Root project
 │   ├── Dockerfile                                         # Backend Docker
 │   └── README.md
 │
-├── android-app/                                           # Android App module
+├── android-customer-app/                                  # Customer Android App (Priority 1)
 │   ├── app/
 │   │   ├── src/
 │   │   │   ├── main/
@@ -326,6 +343,103 @@ Bus_go_app_java/                           # Root project
 │   ├── build.gradle                                       # Project-level Gradle
 │   ├── settings.gradle
 │   └── gradle.properties
+│
+├── android-driver-app/                                   # Driver Android App (Priority 2)
+│   ├── app/
+│   │   ├── src/
+│   │   │   ├── main/
+│   │   │   │   ├── java/
+│   │   │   │   │   └── com/
+│   │   │   │   │       └── busgo/
+│   │   │   │   │           └── driver/
+│   │   │   │   │               ├── BusGoDriverApplication.java
+│   │   │   │   │               │
+│   │   │   │   │               ├── ui/                        # Activities & Fragments
+│   │   │   │   │               │   ├── auth/
+│   │   │   │   │               │   │   ├── LoginActivity.java
+│   │   │   │   │               │   │   └── DriverVerificationActivity.java
+│   │   │   │   │               │   ├── main/
+│   │   │   │   │               │   │   ├── MainActivity.java
+│   │   │   │   │               │   │   ├── DashboardFragment.java
+│   │   │   │   │               │   │   ├── TripListFragment.java
+│   │   │   │   │               │   │   └── ProfileFragment.java
+│   │   │   │   │               │   ├── trip/
+│   │   │   │   │               │   │   ├── TripDetailActivity.java
+│   │   │   │   │               │   │   ├── StartTripActivity.java
+│   │   │   │   │               │   │   ├── NavigationActivity.java
+│   │   │   │   │               │   │   └── PassengerListActivity.java
+│   │   │   │   │               │   ├── checkin/
+│   │   │   │   │               │   │   ├── QRScannerActivity.java
+│   │   │   │   │               │   │   └── ManualCheckinActivity.java
+│   │   │   │   │               │   └── earnings/
+│   │   │   │   │               │       ├── EarningsActivity.java
+│   │   │   │   │               │       └── TripHistoryActivity.java
+│   │   │   │   │               │
+│   │   │   │   │               ├── viewmodel/
+│   │   │   │   │               │   ├── TripViewModel.java
+│   │   │   │   │               │   ├── NavigationViewModel.java
+│   │   │   │   │               │   └── CheckinViewModel.java
+│   │   │   │   │               │
+│   │   │   │   │               ├── service/
+│   │   │   │   │               │   ├── LocationTrackingService.java
+│   │   │   │   │               │   └── FCMService.java
+│   │   │   │   │               │
+│   │   │   │   │               ├── model/
+│   │   │   │   │               ├── network/
+│   │   │   │   │               ├── repository/
+│   │   │   │   │               ├── database/
+│   │   │   │   │               ├── util/
+│   │   │   │   │               └── di/
+│   │   │   │   │
+│   │   │   │   ├── res/
+│   │   │   │   └── AndroidManifest.xml
+│   │   │   │
+│   │   │   └── test/
+│   │   │
+│   │   ├── build.gradle
+│   │   └── proguard-rules.pro
+│   │
+│   ├── build.gradle
+│   ├── settings.gradle
+│   └── gradle.properties
+│
+├── web-dashboard/                                        # Web Dashboard (Priority 3)
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── com/
+│   │   │   │       └── busgo/
+│   │   │   │           └── dashboard/
+│   │   │   │               ├── controller/
+│   │   │   │               │   ├── DashboardController.java
+│   │   │   │               │   ├── OperatorController.java
+│   │   │   │               │   ├── AdminController.java
+│   │   │   │               │   └── ReportController.java
+│   │   │   │               ├── service/
+│   │   │   │               └── dto/
+│   │   │   │
+│   │   │   ├── resources/
+│   │   │   │   ├── static/
+│   │   │   │   │   ├── css/
+│   │   │   │   │   ├── js/
+│   │   │   │   │   └── images/
+│   │   │   │   └── templates/                          # Thymeleaf templates
+│   │   │   │       ├── operator/
+│   │   │   │       │   ├── dashboard.html
+│   │   │   │       │   ├── trips.html
+│   │   │   │       │   ├── buses.html
+│   │   │   │       │   └── bookings.html
+│   │   │   │       └── admin/
+│   │   │   │           ├── dashboard.html
+│   │   │   │           ├── operators.html
+│   │   │   │           ├── users.html
+│   │   │   │           └── reports.html
+│   │   │   │
+│   │   │   └── application.yml
+│   │   │
+│   │   └── test/
+│   │
+│   └── pom.xml
 │
 ├── shared/                                                # Shared DTOs (Optional)
 │   └── src/
@@ -986,11 +1100,14 @@ cd android-app
 
 ---
 
-## Danh sách màn hình Android App
+## Danh sách màn hình theo ứng dụng
+
+---
+
+## A. Customer Android App (Ưu tiên 1) 📱
 
 ### 1. Authentication Flow (Auth)
 - **SplashActivity** - Màn hình chào
-- **OnboardingActivity** - Hướng dẫn sử dụng lần đầu
 - **LoginActivity** - Đăng nhập
 - **RegisterActivity** - Đăng ký tài khoản
 - **OTPActivity** - Xác thực OTP
@@ -1078,14 +1195,231 @@ cd android-app
 - **TermsActivity** - Điều khoản sử dụng
 - **PrivacyPolicyActivity** - Chính sách bảo mật
 
-### 12. Operator Features (Admin/Operator)
-- **OperatorDashboardActivity** - Bảng điều khiển nhà xe
-- **ManageTripsActivity** - Quản lý chuyến xe
-- **ManageBusesActivity** - Quản lý xe
-- **ManageRoutesActivity** - Quản lý tuyến đường
-- **ManageBookingsActivity** - Quản lý đặt vé
-- **RevenueReportActivity** - Báo cáo doanh thu
-- **DriverManagementActivity** - Quản lý tài xế
+---
+
+## B. Driver Android App (Ưu tiên 2) 🚗
+
+### 1. Authentication & Profile
+- **SplashActivity** - Màn hình chào
+- **LoginActivity** - Đăng nhập tài xế
+- **DriverVerificationActivity** - Xác thực tài xế (Giấy phép lái xe, CMND)
+- **ProfileActivity** - Thông tin tài xế
+- **EditProfileActivity** - Chỉnh sửa thông tin
+- **DocumentsActivity** - Quản lý giấy tờ
+- **ChangePasswordActivity** - Đổi mật khẩu
+
+### 2. Main Dashboard
+- **MainActivity** - Activity chính với Bottom Navigation
+  - **DashboardFragment** - Tổng quan (Thu nhập hôm nay, chuyến tiếp theo)
+  - **TripListFragment** - Danh sách chuyến được phân công
+  - **EarningsFragment** - Thu nhập
+  - **ProfileFragment** - Tài khoản tài xế
+
+### 3. Trip Management
+- **TripDetailActivity** - Chi tiết chuyến xe được phân công
+- **StartTripActivity** - Bắt đầu chuyến đi (Checklist trước khởi hành)
+- **OngoingTripActivity** - Chuyến đang di chuyển
+- **NavigationActivity** - Dẫn đường GPS
+- **PassengerListActivity** - Danh sách hành khách
+- **TripCompletionActivity** - Hoàn thành chuyến
+- **TripHistoryActivity** - Lịch sử chuyến đã hoàn thành
+
+### 4. Passenger Check-in
+- **QRScannerActivity** - Quét mã QR vé
+- **ManualCheckinActivity** - Check-in thủ công (bằng mã vé)
+- **PassengerSearchActivity** - Tìm kiếm hành khách
+- **NoShowReportActivity** - Báo cáo hành khách không lên xe
+
+### 5. Location & Navigation
+- **LiveTrackingActivity** - Theo dõi vị trí realtime
+- **RouteMapActivity** - Bản đồ lộ trình
+- **NextStopActivity** - Điểm dừng tiếp theo
+- **TrafficAlertsActivity** - Cảnh báo giao thông
+
+### 6. Earnings & Reports
+- **EarningsActivity** - Tổng thu nhập
+- **DailyEarningsActivity** - Thu nhập theo ngày
+- **WeeklyEarningsActivity** - Thu nhập theo tuần
+- **MonthlyEarningsActivity** - Thu nhập theo tháng
+- **WithdrawalActivity** - Rút tiền
+- **BonusActivity** - Thưởng & khuyến khích
+
+### 7. Communication
+- **ChatWithOperatorActivity** - Chat với nhà xe
+- **CallOperatorActivity** - Gọi điện thoại nhà xe
+- **EmergencyContactActivity** - Liên hệ khẩn cấp
+- **AnnouncementsActivity** - Thông báo từ nhà xe
+
+### 8. Vehicle & Maintenance
+- **VehicleInfoActivity** - Thông tin xe được phân công
+- **VehicleInspectionActivity** - Kiểm tra xe (Checklist)
+- **MaintenanceHistoryActivity** - Lịch sử bảo dưỡng
+- **ReportIssueActivity** - Báo cáo sự cố xe
+
+### 9. Help & Support
+- **HelpCenterActivity** - Trung tâm trợ giúp
+- **FAQActivity** - Câu hỏi thường gặp
+- **ContactSupportActivity** - Liên hệ hỗ trợ
+- **GuidelinesActivity** - Hướng dẫn tài xế
+- **SafetyProtocolsActivity** - Quy định an toàn
+
+### 10. Settings
+- **SettingsActivity** - Cài đặt
+- **NotificationSettingsActivity** - Cài đặt thông báo
+- **LocationSettingsActivity** - Cài đặt định vị
+- **LanguageSettingsActivity** - Ngôn ngữ
+- **PrivacySettingsActivity** - Quyền riêng tư
+
+---
+
+## C. Web Dashboard (Operator & Admin) (Ưu tiên 3) 💻
+
+### Operator Dashboard Pages
+
+#### 1. Dashboard & Overview
+- **Dashboard** - Tổng quan (Thống kê hôm nay, biểu đồ)
+- **Quick Actions** - Hành động nhanh (Tạo chuyến, xem đặt vé)
+
+#### 2. Trip Management
+- **Trips List** - Danh sách tất cả chuyến xe
+- **Create Trip** - Tạo chuyến xe mới
+- **Edit Trip** - Chỉnh sửa chuyến xe
+- **Trip Schedule** - Lịch trình chuyến xe (Calendar view)
+- **Recurring Trips** - Chuyến định kỳ
+- **Cancel Trip** - Hủy chuyến
+
+#### 3. Bus Management
+- **Buses List** - Danh sách xe
+- **Add Bus** - Thêm xe mới
+- **Edit Bus** - Chỉnh sửa thông tin xe
+- **Seat Layout** - Thiết lập sơ đồ ghế
+- **Bus Status** - Trạng thái xe (Available, In Use, Maintenance)
+- **Maintenance Schedule** - Lịch bảo dưỡng
+
+#### 4. Route Management
+- **Routes List** - Danh sách tuyến đường
+- **Create Route** - Tạo tuyến mới
+- **Edit Route** - Chỉnh sửa tuyến
+- **Stops Management** - Quản lý điểm dừng
+- **Pricing** - Thiết lập giá theo quãng đường
+
+#### 5. Driver Management
+- **Drivers List** - Danh sách tài xế
+- **Add Driver** - Thêm tài xế mới
+- **Edit Driver** - Chỉnh sửa thông tin tài xế
+- **Assign Driver** - Phân công tài xế cho chuyến
+- **Driver Performance** - Đánh giá tài xế
+- **Documents Verification** - Xác minh giấy tờ
+
+#### 6. Booking Management
+- **Bookings List** - Danh sách đặt vé (Realtime)
+- **Booking Details** - Chi tiết đặt vé
+- **Confirm/Reject Booking** - Xác nhận/Từ chối
+- **Passenger List** - Danh sách hành khách theo chuyến
+- **Check-in Status** - Trạng thái check-in
+- **Refund Management** - Quản lý hoàn tiền
+
+#### 7. Revenue & Reports
+- **Revenue Dashboard** - Tổng quan doanh thu
+- **Daily Revenue** - Doanh thu theo ngày
+- **Monthly Revenue** - Doanh thu theo tháng
+- **Trip Performance** - Hiệu suất chuyến xe
+- **Seat Occupancy** - Tỷ lệ lấp đầy ghế
+- **Export Reports** - Xuất báo cáo (Excel/PDF)
+
+#### 8. Promotions & Discounts
+- **Promotions List** - Danh sách khuyến mãi
+- **Create Promotion** - Tạo khuyến mãi
+- **Vouchers** - Quản lý mã giảm giá
+- **Seasonal Offers** - Ưu đãi theo mùa
+
+#### 9. Reviews & Ratings
+- **Reviews List** - Danh sách đánh giá
+- **Respond to Reviews** - Phản hồi đánh giá
+- **Rating Analytics** - Phân tích đánh giá
+- **Reported Issues** - Vấn đề được báo cáo
+
+#### 10. Settings
+- **Operator Profile** - Thông tin nhà xe
+- **Business Information** - Thông tin kinh doanh
+- **Policies** - Chính sách (Hủy vé, Hoàn tiền)
+- **Payment Settings** - Cài đặt thanh toán
+- **Notification Settings** - Cài đặt thông báo
+
+---
+
+### Admin Dashboard Pages
+
+#### 1. System Dashboard
+- **Overview** - Tổng quan hệ thống
+- **System Health** - Tình trạng hệ thống
+- **Active Users** - Người dùng đang hoạt động
+- **Real-time Statistics** - Thống kê realtime
+
+#### 2. Operator Management
+- **Operators List** - Danh sách nhà xe
+- **Pending Approvals** - Chờ duyệt
+- **Verify Operator** - Xác minh nhà xe
+- **Operator Details** - Chi tiết nhà xe
+- **Commission Settings** - Cài đặt hoa hồng
+- **Suspend/Activate** - Tạm ngưng/Kích hoạt
+
+#### 3. User Management
+- **All Users** - Tất cả người dùng
+- **Customers** - Khách hàng
+- **Drivers** - Tài xế
+- **User Details** - Chi tiết người dùng
+- **Activity Logs** - Nhật ký hoạt động
+- **Block/Unblock User** - Khóa/Mở khóa
+
+#### 4. System Configuration
+- **General Settings** - Cài đặt chung
+- **Payment Gateways** - Cổng thanh toán
+- **Email Templates** - Mẫu email
+- **SMS Templates** - Mẫu SMS
+- **Push Notification Templates** - Mẫu thông báo
+- **Fee Configuration** - Cấu hình phí
+
+#### 5. Content Management
+- **FAQ Management** - Quản lý FAQ
+- **Terms & Conditions** - Điều khoản
+- **Privacy Policy** - Chính sách bảo mật
+- **Help Center Content** - Nội dung trợ giúp
+- **Announcements** - Thông báo hệ thống
+
+#### 6. System Reports
+- **Revenue Reports** - Báo cáo doanh thu
+- **Transaction Reports** - Báo cáo giao dịch
+- **User Growth** - Tăng trưởng người dùng
+- **Booking Statistics** - Thống kê đặt vé
+- **Top Operators** - Nhà xe hàng đầu
+- **Top Routes** - Tuyến phổ biến
+
+#### 7. System Promotions
+- **System-wide Promotions** - Khuyến mãi toàn hệ thống
+- **Flash Sales** - Flash sale
+- **Loyalty Programs** - Chương trình khách hàng thân thiết
+- **Referral Management** - Quản lý giới thiệu
+
+#### 8. Monitoring & Logs
+- **Error Logs** - Nhật ký lỗi
+- **API Logs** - Nhật ký API
+- **Payment Logs** - Nhật ký thanh toán
+- **User Activity** - Hoạt động người dùng
+- **System Performance** - Hiệu suất hệ thống
+
+#### 9. Backup & Security
+- **Database Backup** - Sao lưu database
+- **System Backup** - Sao lưu hệ thống
+- **Restore** - Khôi phục
+- **Security Settings** - Cài đặt bảo mật
+- **Audit Trail** - Kiểm toán
+
+#### 10. Admin Settings
+- **Admin Users** - Người dùng admin
+- **Role Management** - Quản lý vai trò
+- **Permissions** - Phân quyền
+- **Two-Factor Authentication** - Xác thực 2 lớp
 
 ---
 
@@ -1202,7 +1536,73 @@ cd android-app
 - ✅ Thiết lập điểm dừng
 - ✅ Cập nhật giá theo quãng đường
 
-### C. Chức năng Admin (System Admin Features)
+### C. Chức năng Tài xế (Driver Features)
+
+#### 1. Xác thực & Tài khoản
+- ✅ Đăng nhập tài xế (Email/SĐT + Password)
+- ✅ Xác thực giấy tờ (Giấy phép lái xe, CMND, Bằng lái)
+- ✅ Quản lý profile tài xế
+- ✅ Cập nhật thông tin cá nhân
+- ✅ Quản lý giấy tờ (Upload, gia hạn)
+- ✅ Đổi mật khẩu
+
+#### 2. Quản lý chuyến xe
+- ✅ Xem danh sách chuyến được phân công
+- ✅ Chi tiết chuyến xe (Thời gian, tuyến đường, xe)
+- ✅ Bắt đầu chuyến đi
+- ✅ Kết thúc chuyến đi
+- ✅ Lịch sử chuyến đã hoàn thành
+- ✅ Danh sách hành khách
+- ✅ Checklist trước khởi hành
+
+#### 3. Check-in hành khách
+- ✅ Quét mã QR vé
+- ✅ Check-in thủ công (nhập mã vé)
+- ✅ Tìm kiếm hành khách
+- ✅ Xác nhận đón khách
+- ✅ Báo cáo hành khách không lên xe (No-show)
+- ✅ Trạng thái check-in realtime
+
+#### 4. Định vị & Dẫn đường
+- ✅ GPS tracking realtime
+- ✅ Cập nhật vị trí tự động
+- ✅ Dẫn đường theo route
+- ✅ Điểm dừng tiếp theo
+- ✅ ETA (Estimated Time of Arrival)
+- ✅ Cảnh báo giao thông
+
+#### 5. Thu nhập & Thống kê
+- ✅ Xem thu nhập hôm nay
+- ✅ Thu nhập theo tuần/tháng
+- ✅ Lịch sử thu nhập
+- ✅ Thưởng & khuyến khích
+- ✅ Rút tiền
+- ✅ Chi tiết thanh toán
+
+#### 6. Quản lý xe
+- ✅ Xem thông tin xe được phân công
+- ✅ Checklist kiểm tra xe
+- ✅ Báo cáo sự cố xe
+- ✅ Lịch sử bảo dưỡng
+- ✅ Yêu cầu bảo trì
+
+#### 7. Giao tiếp
+- ✅ Chat với nhà xe
+- ✅ Gọi điện cho dispatcher
+- ✅ Liên hệ khẩn cấp
+- ✅ Nhận thông báo từ nhà xe
+- ✅ Thông báo về chuyến mới
+
+#### 8. Hỗ trợ
+- ✅ Trung tâm trợ giúp
+- ✅ FAQ
+- ✅ Hướng dẫn tài xế
+- ✅ Quy định an toàn
+- ✅ Báo cáo sự cố
+
+---
+
+### D. Chức năng Admin (System Admin Features)
 
 #### 1. Quản lý người dùng
 - ✅ Danh sách người dùng (Customer, Operator, Admin)
@@ -1259,15 +1659,11 @@ cd android-app
 - [ ] Utility classes (DateUtils, CurrencyUtils, etc.)
 
 #### Infrastructure
-- [ ] Docker compose setup (MySQL, Redis, RabbitMQ)
-- [ ] CI/CD pipeline basics (GitHub Actions)
-- [ ] Git workflow setup
 - [ ] Development environment documentation
 
 **Deliverables:**
 - ✅ Project structure hoàn chỉnh
 - ✅ Base setup cho cả Backend và Android
-- ✅ Docker services chạy thành công
 - ✅ Sample API endpoint + Android screen kết nối thành công
 
 ---
@@ -1490,54 +1886,105 @@ cd android-app
 
 ---
 
-### Phase 8: Operator Dashboard (2 tuần)
+### Phase 8: Driver App Development (2-3 tuần)
 
-#### Backend
-- [ ] Operator-specific APIs
-- [ ] Trip management APIs
-- [ ] Bus management APIs
-- [ ] Route management APIs
-- [ ] Revenue report APIs
-- [ ] Driver management APIs
-- [ ] Check-in API (QR code scanning)
+#### Backend APIs for Driver
+- [ ] Driver entity & repository
+- [ ] Driver authentication APIs
+- [ ] Driver verification APIs (Documents)
+- [ ] Assigned trips APIs (Get trips for driver)
+- [ ] Start/End trip APIs
+- [ ] Location update API (Realtime GPS)
+- [ ] Check-in passenger API (QR scan, Manual)
+- [ ] Trip status update APIs
+- [ ] Driver earnings APIs
+- [ ] Driver notification APIs
 
-#### Android (Operator App hoặc separate screens)
-- [ ] Operator dashboard
-- [ ] Manage trips screen
-- [ ] Manage buses screen
-- [ ] Manage routes screen
-- [ ] Booking list for operator
-- [ ] Revenue reports
-- [ ] QR code scanner for check-in
+#### Driver Android App
+- [ ] Authentication flow (Login, Verification)
+- [ ] Dashboard fragment (Today's earnings, Next trip)
+- [ ] Trip list fragment
+- [ ] Trip detail screen
+- [ ] Start trip screen (Checklist)
+- [ ] Navigation screen với Google Maps
+- [ ] QR scanner for check-in
+- [ ] Manual check-in screen
+- [ ] Passenger list screen
+- [ ] Earnings screen
+- [ ] Trip completion screen
+- [ ] Profile & documents screen
+
+#### Location Tracking
+- [ ] Background location service
+- [ ] Auto location updates to server
+- [ ] Route navigation
+- [ ] Next stop notifications
 
 **Deliverables:**
-- ✅ Nhà xe có thể quản lý chuyến xe, xe, tài xế
-- ✅ QR check-in system
-- ✅ Revenue reports
+- ✅ Driver có thể login và verify documents
+- ✅ Xem chuyến được phân công
+- ✅ Start/End trip functionality
+- ✅ QR check-in hành khách working
+- ✅ Realtime GPS tracking
+- ✅ Xem thu nhập
 
 ---
 
-### Phase 9: Admin Panel (2 tuần)
+### Phase 9: Web Dashboard (Operator & Admin) (3-4 tuần)
 
-#### Backend
-- [ ] Admin management APIs
+#### Backend APIs for Dashboard
+- [ ] Operator management APIs
+- [ ] Trip management APIs (CRUD)
+- [ ] Bus management APIs (CRUD)
+- [ ] Route management APIs (CRUD)
+- [ ] Driver management APIs (CRUD)
+- [ ] Revenue report APIs
+- [ ] Booking management APIs
 - [ ] System configuration APIs
-- [ ] Operator verification APIs
-- [ ] Commission management
-- [ ] System-wide reports
-- [ ] Content management APIs
+- [ ] Admin management APIs
+- [ ] System-wide reports APIs
+- [ ] Content management APIs (FAQ, Terms)
 
-#### Web Admin Panel (Optional - có thể dùng Swagger tạm thời)
-- [ ] Dashboard
-- [ ] User management
-- [ ] Operator management
-- [ ] System settings
-- [ ] Reports & analytics
+#### Web Dashboard (Spring MVC + Thymeleaf)
+**Operator Features:**
+- [ ] Operator login & dashboard
+- [ ] Trips management (Create, Edit, Delete, Schedule)
+- [ ] Buses management (Add, Edit, Seat layout)
+- [ ] Routes management (Create, Edit, Stops)
+- [ ] Drivers management (Add, Assign, Performance)
+- [ ] Bookings list & management (Realtime)
+- [ ] Revenue dashboard & reports
+- [ ] Promotions & vouchers
+- [ ] Reviews & ratings
+- [ ] Settings & policies
+
+**Admin Features:**
+- [ ] Admin login & dashboard
+- [ ] System overview (Statistics, Health)
+- [ ] Operator management (Approve, Verify, Commission)
+- [ ] User management (Customers, Drivers, Block/Unblock)
+- [ ] System configuration (Payment gateways, Fees)
+- [ ] Content management (FAQ, Terms, Help center)
+- [ ] System reports (Revenue, Users, Bookings)
+- [ ] System promotions & loyalty programs
+- [ ] Monitoring & logs (Errors, API, Payments)
+- [ ] Backup & security
+
+#### Frontend (Thymeleaf + Bootstrap)
+- [ ] Responsive layout
+- [ ] Dashboard charts (Chart.js)
+- [ ] Data tables với pagination & search
+- [ ] Forms validation
+- [ ] Modal dialogs
+- [ ] Toast notifications
+- [ ] Date pickers
+- [ ] File upload components
 
 **Deliverables:**
-- ✅ Admin có thể quản lý toàn bộ hệ thống
-- ✅ Operator verification workflow
-- ✅ System reports
+- ✅ Operator có thể quản lý toàn bộ operations
+- ✅ Admin có thể quản lý hệ thống
+- ✅ Web dashboard responsive và user-friendly
+- ✅ Reports & analytics functional
 
 ---
 
@@ -1627,19 +2074,20 @@ cd android-app
 
 ## Ước tính thời gian tổng thể
 
-| Phase | Duration | Team Size |
-|-------|----------|-----------|
-| Phase 1: Foundation | 2-3 tuần | 2-3 devs |
-| Phase 2: Authentication | 2 tuần | 2 devs |
-| Phase 3: Core Business Logic | 3-4 tuần | 3-4 devs |
-| Phase 4: Payment | 2 tuần | 2 devs |
-| Phase 5: Real-time & Notifications | 2 tuần | 2 devs |
-| Phase 6: Promotions & Loyalty | 2 tuần | 1-2 devs |
-| Phase 7: Reviews & Support | 1-2 tuần | 1-2 devs |
-| Phase 8: Operator Dashboard | 2 tuần | 1-2 devs |
-| Phase 9: Admin Panel | 2 tuần | 1-2 devs |
-| Phase 10: Testing & Launch Prep | 2-3 tuần | Full team |
-| **TOTAL** | **20-26 tuần** | **~5 months** |
+| Phase | Duration | Team Size | Priority |
+|-------|----------|-----------|----------|
+| Phase 1: Foundation | 2-3 tuần | 2-3 devs | ⭐⭐⭐ |
+| Phase 2: Authentication | 2 tuần | 2 devs | ⭐⭐⭐ |
+| Phase 3: Core Business Logic | 3-4 tuần | 3-4 devs | ⭐⭐⭐ |
+| Phase 4: Payment | 2 tuần | 2 devs | ⭐⭐⭐ |
+| Phase 5: Real-time & Notifications | 2 tuần | 2 devs | ⭐⭐⭐ |
+| Phase 6: Promotions & Loyalty | 2 tuần | 1-2 devs | ⭐⭐ |
+| Phase 7: Reviews & Support | 1-2 tuần | 1-2 devs | ⭐⭐ |
+| **CUSTOMER APP MVP** | **16-20 tuần** | | **DONE** |
+| Phase 8: Driver App | 2-3 tuần | 2 devs | ⭐⭐ |
+| Phase 9: Web Dashboard | 3-4 tuần | 2-3 devs | ⭐ |
+| Phase 10: Testing & Launch Prep | 2-3 tuần | Full team | ⭐⭐⭐ |
+| **TOTAL** | **23-30 tuần** | **~6-7 months** | |
 
 **Lưu ý:** Thời gian có thể thay đổi tùy theo:
 - Kích thước team
@@ -1690,32 +2138,99 @@ Storage: Cloudinary/AWS S3
 
 ---
 
-## Priorities & Must-Have Features for MVP
+## Chiến lược phát triển theo độ ưu tiên & MVP
 
-### Highest Priority (MVP Core)
-1. ✅ Authentication (Login/Register)
-2. ✅ Search trips
+### 🎯 Phase 1: Customer App MVP (Phase 1-7) - Ưu tiên cao nhất ⭐⭐⭐
+
+**Must-Have Features (16-20 tuần):**
+1. ✅ Authentication (Login/Register/OTP)
+2. ✅ Search trips (Filters, sorting)
 3. ✅ View trip details
-4. ✅ Select seats
+4. ✅ Interactive seat selection
 5. ✅ Create booking
-6. ✅ Payment (ít nhất 1 gateway)
+6. ✅ Payment integration (VNPay hoặc MoMo)
 7. ✅ View tickets với QR code
-8. ✅ Basic notifications
+8. ✅ Basic push notifications
+9. ✅ Real-time trip tracking
+10. ✅ User profile management
 
-### Medium Priority (Launch Features)
-1. Trip tracking
-2. Promotions & vouchers
-3. Wallet
-4. Reviews
-5. Booking cancellation & refund
-6. Help center
+**Nice-to-Have (Có thể làm sau):**
+- Promotions & vouchers (Phase 6)
+- Wallet (Phase 6)
+- Reviews & ratings (Phase 7)
+- Help center (Phase 7)
 
-### Lower Priority (Post-Launch)
-1. Loyalty program
-2. Referral program
-3. Chat support
-4. Advanced analytics
-5. A/B testing
+**🎉 Milestone: Customer App MVP Ready for Launch**
+
+---
+
+### 🚗 Phase 2: Driver App (Phase 8) - Ưu tiên thứ hai ⭐⭐
+
+**Core Features (2-3 tuần):**
+1. ✅ Driver authentication & verification
+2. ✅ View assigned trips
+3. ✅ Start/End trip
+4. ✅ QR check-in passengers
+5. ✅ Realtime GPS tracking
+6. ✅ View earnings
+7. ✅ Basic navigation
+
+**🎉 Milestone: Driver App Functional**
+
+---
+
+### 💻 Phase 3: Web Dashboard (Phase 9) - Ưu tiên thứ ba ⭐
+
+**Operator Features (3-4 tuần):**
+1. ✅ Manage trips (CRUD)
+2. ✅ Manage buses & routes
+3. ✅ Manage drivers
+4. ✅ View bookings & revenue
+5. ✅ Basic reports
+
+**Admin Features:**
+1. ✅ Operator management & verification
+2. ✅ System configuration
+3. ✅ User management
+4. ✅ System reports
+
+**🎉 Milestone: Complete Platform Ready**
+
+---
+
+### 📊 MVP Success Criteria
+
+**Customer App:**
+- Users có thể tìm kiếm và đặt vé successfully
+- Payment flow hoạt động end-to-end
+- QR tickets được generate và hiển thị
+- App stable với < 2% crash rate
+
+**Driver App:**
+- Drivers có thể check-in passengers
+- GPS tracking update realtime
+- Earnings được tính toán chính xác
+
+**Web Dashboard:**
+- Operators có thể tạo trips và quản lý buses
+- Revenue reports accurate
+- Admin có thể approve operators
+
+---
+
+### 🚀 Launch Strategy
+
+**Soft Launch (After Phase 7):**
+- Customer App only
+- Limited to 1-2 bus operators
+- Beta testing với real users
+- Collect feedback
+
+**Full Launch (After Phase 10):**
+- All 3 platforms (Customer, Driver, Web)
+- Open to all operators
+- Marketing campaign
+- Full support team ready
 
 ---
 
