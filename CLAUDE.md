@@ -984,25 +984,740 @@ cd android-app
 
 ---
 
-## Lộ trình xây dựng hệ thống
+---
 
-### Phase 1: Khởi tạo Monorepo
+## Danh sách màn hình Android App
 
-**Tasks:**
-- [ ] Tạo cấu trúc thư mục root
-- [ ] Setup backend module (Spring Boot)
-- [ ] Setup android-app module
-- [ ] Cấu hình docker-compose.yml
-- [ ] Tạo .gitignore cho root
-- [ ] Tạo README.md tổng quan
-- [ ] Test cả 2 modules build thành công
+### 1. Authentication Flow (Auth)
+- **SplashActivity** - Màn hình chào
+- **OnboardingActivity** - Hướng dẫn sử dụng lần đầu
+- **LoginActivity** - Đăng nhập
+- **RegisterActivity** - Đăng ký tài khoản
+- **OTPActivity** - Xác thực OTP
+- **ForgotPasswordActivity** - Quên mật khẩu
+- **ResetPasswordActivity** - Đặt lại mật khẩu
 
-### Phase 2-7: Follow roadmap như trước
+### 2. Main Navigation
+- **MainActivity** - Activity chính với Bottom Navigation
+  - **HomeFragment** - Trang chủ
+  - **MyTicketsFragment** - Vé của tôi
+  - **NotificationsFragment** - Thông báo
+  - **ProfileFragment** - Tài khoản
 
-Các phase còn lại giống như đã định nghĩa, chỉ khác là:
-- Backend code trong `backend/`
-- Android code trong `android-app/`
-- Shared DTOs (nếu cần) trong `shared/`
+### 3. Home & Search Flow
+- **HomeFragment** - Trang chủ với tìm kiếm nhanh
+- **SearchActivity** - Tìm kiếm chi tiết
+- **SearchResultActivity** - Kết quả tìm kiếm
+- **FilterBottomSheet** - Bộ lọc tìm kiếm
+- **SortBottomSheet** - Sắp xếp kết quả
+
+### 4. Trip & Booking Flow
+- **TripListActivity** - Danh sách chuyến xe
+- **TripDetailActivity** - Chi tiết chuyến xe
+- **SeatSelectionActivity** - Chọn ghế
+- **PickupDropoffActivity** - Chọn điểm đón/trả
+- **PassengerInfoActivity** - Thông tin hành khách
+- **BookingSummaryActivity** - Tóm tắt đặt vé
+- **ContactInfoActivity** - Thông tin liên hệ
+
+### 5. Payment Flow
+- **PaymentMethodActivity** - Chọn phương thức thanh toán
+- **PaymentActivity** - Thanh toán
+- **PaymentProcessingActivity** - Xử lý thanh toán
+- **PaymentResultActivity** - Kết quả thanh toán
+- **PaymentHistoryActivity** - Lịch sử thanh toán
+
+### 6. Ticket Management
+- **MyTicketsFragment** - Danh sách vé của tôi
+- **TicketDetailActivity** - Chi tiết vé
+- **QRCodeDialogFragment** - Mã QR vé
+- **TicketCancellationActivity** - Hủy vé
+- **RefundActivity** - Hoàn tiền
+- **RescheduleActivity** - Đổi lịch
+
+### 7. Trip Tracking
+- **TripTrackingActivity** - Theo dõi chuyến xe realtime
+- **BusLocationMapActivity** - Bản đồ vị trí xe
+- **TripTimelineActivity** - Lịch trình chuyến đi
+
+### 8. User Profile & Settings
+- **ProfileFragment** - Trang cá nhân
+- **EditProfileActivity** - Chỉnh sửa thông tin
+- **ChangePasswordActivity** - Đổi mật khẩu
+- **VerifyPhoneActivity** - Xác thực số điện thoại
+- **VerifyEmailActivity** - Xác thực email
+- **SettingsActivity** - Cài đặt
+- **NotificationSettingsActivity** - Cài đặt thông báo
+- **LanguageSettingsActivity** - Ngôn ngữ
+- **BiometricSettingsActivity** - Sinh trắc học
+
+### 9. Wallet & Promotions
+- **WalletActivity** - Ví điện tử
+- **TopUpActivity** - Nạp tiền
+- **WithdrawActivity** - Rút tiền
+- **TransactionHistoryActivity** - Lịch sử giao dịch
+- **PromotionsActivity** - Khuyến mãi
+- **VoucherActivity** - Mã giảm giá
+- **LoyaltyPointsActivity** - Điểm thưởng
+- **RewardsActivity** - Phần thưởng
+
+### 10. Reviews & Support
+- **WriteReviewActivity** - Viết đánh giá
+- **ReviewsListActivity** - Danh sách đánh giá
+- **HelpCenterActivity** - Trung tâm trợ giúp
+- **FAQActivity** - Câu hỏi thường gặp
+- **ContactSupportActivity** - Liên hệ hỗ trợ
+- **ChatSupportActivity** - Chat với hỗ trợ
+- **ReportIssueActivity** - Báo cáo sự cố
+
+### 11. Additional Features
+- **SavedRoutesActivity** - Tuyến đường yêu thích
+- **PassengerManagementActivity** - Quản lý hành khách thường đi
+- **TravelHistoryActivity** - Lịch sử đi lại
+- **AboutActivity** - Về chúng tôi
+- **TermsActivity** - Điều khoản sử dụng
+- **PrivacyPolicyActivity** - Chính sách bảo mật
+
+### 12. Operator Features (Admin/Operator)
+- **OperatorDashboardActivity** - Bảng điều khiển nhà xe
+- **ManageTripsActivity** - Quản lý chuyến xe
+- **ManageBusesActivity** - Quản lý xe
+- **ManageRoutesActivity** - Quản lý tuyến đường
+- **ManageBookingsActivity** - Quản lý đặt vé
+- **RevenueReportActivity** - Báo cáo doanh thu
+- **DriverManagementActivity** - Quản lý tài xế
+
+---
+
+## Chức năng chính của hệ thống
+
+### A. Chức năng Khách hàng (Customer Features)
+
+#### 1. Xác thực & Tài khoản
+- ✅ Đăng ký/Đăng nhập (Email, SĐT, Google, Facebook)
+- ✅ Xác thực OTP qua SMS/Email
+- ✅ Quên mật khẩu & đặt lại
+- ✅ Đăng nhập sinh trắc học (FaceID/Fingerprint)
+- ✅ Quản lý profile (Avatar, thông tin cá nhân)
+- ✅ Xác thực 2 lớp (2FA)
+
+#### 2. Tìm kiếm & Đặt vé
+- ✅ Tìm kiếm chuyến xe theo tuyến, ngày giờ
+- ✅ Lọc theo giá, loại xe, nhà xe, tiện nghi
+- ✅ Sắp xếp kết quả (giá, giờ, đánh giá)
+- ✅ Xem chi tiết chuyến xe (lịch trình, tiện nghi, chính sách)
+- ✅ Chọn ghế/giường trực quan (Sơ đồ ghế tương tác)
+- ✅ Chọn điểm đón/trả tùy chỉnh
+- ✅ Nhập thông tin hành khách
+- ✅ Áp dụng mã giảm giá/voucher
+- ✅ Lưu hành khách thường đi
+- ✅ Đặt vé cho nhiều người
+
+#### 3. Thanh toán
+- ✅ Thanh toán VNPay, MoMo, ZaloPay
+- ✅ Thanh toán bằng ví BusGo
+- ✅ Thanh toán tại văn phòng
+- ✅ Lưu phương thức thanh toán
+- ✅ Thanh toán tự động cho vé thường xuyên
+- ✅ Lịch sử thanh toán
+- ✅ Hóa đơn điện tử
+
+#### 4. Quản lý vé
+- ✅ Danh sách vé (Upcoming, Completed, Cancelled)
+- ✅ Chi tiết vé với QR Code
+- ✅ Tải vé về điện thoại
+- ✅ Chia sẻ vé qua Email/SMS
+- ✅ Hủy vé & hoàn tiền
+- ✅ Đổi lịch chuyến
+- ✅ Chuyển vé cho người khác
+- ✅ In vé điện tử
+
+#### 5. Theo dõi chuyến xe
+- ✅ Theo dõi vị trí xe realtime trên bản đồ
+- ✅ Ước tính thời gian đến
+- ✅ Nhận thông báo khi xe sắp đến
+- ✅ Xem lịch trình chi tiết
+- ✅ Thông tin tài xế & xe
+- ✅ Gọi điện cho tài xế/nhà xe
+
+#### 6. Ví điện tử & Khuyến mãi
+- ✅ Ví BusGo (Nạp/Rút tiền)
+- ✅ Tích điểm thưởng
+- ✅ Đổi điểm lấy voucher
+- ✅ Nhận khuyến mãi theo độ thân thiết
+- ✅ Flash sale & ưu đãi đặc biệt
+- ✅ Giới thiệu bạn bè nhận thưởng
+- ✅ Cashback
+
+#### 7. Đánh giá & Hỗ trợ
+- ✅ Đánh giá chuyến xe (Sao, bình luận)
+- ✅ Đánh giá tài xế
+- ✅ Xem đánh giá của người khác
+- ✅ Báo cáo sự cố
+- ✅ Chat với support
+- ✅ FAQ & Help Center
+- ✅ Gọi hotline
+
+#### 8. Tính năng tiện ích
+- ✅ Lưu tuyến đường yêu thích
+- ✅ Lịch sử đi lại
+- ✅ Thông báo push (Khuyến mãi, nhắc nhở, cập nhật)
+- ✅ Dark mode
+- ✅ Đa ngôn ngữ (VI/EN)
+- ✅ Offline mode (Xem vé đã tải)
+
+### B. Chức năng Nhà xe (Bus Operator Features)
+
+#### 1. Quản lý chuyến xe
+- ✅ Tạo/Sửa/Xóa chuyến xe
+- ✅ Thiết lập lịch trình tự động
+- ✅ Quản lý giá vé theo mùa
+- ✅ Thiết lập chính sách hủy vé
+- ✅ Tạo khuyến mãi cho chuyến cụ thể
+- ✅ Dừng bán vé tạm thời
+
+#### 2. Quản lý xe & tài xế
+- ✅ Thêm/Sửa thông tin xe (biển số, loại xe, sơ đồ ghế)
+- ✅ Quản lý tài xế (thông tin, giấy phép)
+- ✅ Phân công tài xế cho chuyến
+- ✅ Theo dõi trạng thái xe
+- ✅ Lịch bảo dưỡng xe
+
+#### 3. Quản lý đặt vé
+- ✅ Xem danh sách đặt vé realtime
+- ✅ Xác nhận/Từ chối đặt vé
+- ✅ Hoàn vé cho khách
+- ✅ Check-in hành khách (Quét QR)
+- ✅ Danh sách hành khách theo chuyến
+
+#### 4. Báo cáo & Thống kê
+- ✅ Doanh thu theo ngày/tháng/năm
+- ✅ Tỷ lệ lấp đầy ghế
+- ✅ Top chuyến xe bán chạy
+- ✅ Đánh giá từ khách hàng
+- ✅ Xuất báo cáo Excel/PDF
+
+#### 5. Quản lý tuyến đường
+- ✅ Tạo/Sửa tuyến đường
+- ✅ Thiết lập điểm dừng
+- ✅ Cập nhật giá theo quãng đường
+
+### C. Chức năng Admin (System Admin Features)
+
+#### 1. Quản lý người dùng
+- ✅ Danh sách người dùng (Customer, Operator, Admin)
+- ✅ Khóa/Mở khóa tài khoản
+- ✅ Phân quyền
+- ✅ Xem lịch sử hoạt động
+
+#### 2. Quản lý nhà xe
+- ✅ Duyệt/Từ chối đăng ký nhà xe
+- ✅ Xác minh tài liệu
+- ✅ Quản lý hoa hồng
+- ✅ Theo dõi doanh thu hệ thống
+
+#### 3. Quản lý hệ thống
+- ✅ Cấu hình hệ thống
+- ✅ Quản lý phương thức thanh toán
+- ✅ Quản lý khuyến mãi toàn hệ thống
+- ✅ Quản lý nội dung (FAQ, Điều khoản)
+- ✅ Monitor logs & errors
+- ✅ Backup & restore
+
+#### 4. Báo cáo tổng hợp
+- ✅ Tổng doanh thu hệ thống
+- ✅ Số lượng vé bán ra
+- ✅ Thống kê người dùng
+- ✅ Tỷ lệ hủy vé
+- ✅ Top nhà xe
+
+---
+
+## Lộ trình xây dựng hệ thống (Development Roadmap)
+
+### Phase 1: Foundation & Setup (2-3 tuần)
+
+#### Backend Setup
+- [ ] Tạo cấu trúc project Spring Boot
+- [ ] Cấu hình database (MySQL + Flyway migrations)
+- [ ] Setup Redis cache
+- [ ] Setup RabbitMQ
+- [ ] Cấu hình Spring Security + JWT
+- [ ] Setup Swagger/OpenAPI documentation
+- [ ] Tạo base entities (BaseEntity, Auditable)
+- [ ] Global exception handling
+- [ ] Response wrapper standardization
+
+#### Android App Setup
+- [ ] Tạo cấu trúc project Android
+- [ ] Setup Hilt dependency injection
+- [ ] Cấu hình Retrofit + OkHttp
+- [ ] Setup Room database
+- [ ] Base classes (BaseActivity, BaseFragment, BaseViewModel)
+- [ ] Navigation component setup
+- [ ] Material Design theme configuration
+- [ ] Utility classes (DateUtils, CurrencyUtils, etc.)
+
+#### Infrastructure
+- [ ] Docker compose setup (MySQL, Redis, RabbitMQ)
+- [ ] CI/CD pipeline basics (GitHub Actions)
+- [ ] Git workflow setup
+- [ ] Development environment documentation
+
+**Deliverables:**
+- ✅ Project structure hoàn chỉnh
+- ✅ Base setup cho cả Backend và Android
+- ✅ Docker services chạy thành công
+- ✅ Sample API endpoint + Android screen kết nối thành công
+
+---
+
+### Phase 2: Authentication & User Management (2 tuần)
+
+#### Backend
+- [ ] User entity & repository
+- [ ] Role & Permission entities
+- [ ] JWT token generation & validation
+- [ ] Login API (Email/Phone + Password)
+- [ ] Register API with OTP verification
+- [ ] Forgot password flow
+- [ ] Refresh token mechanism
+- [ ] Firebase Authentication integration
+- [ ] Social login (Google, Facebook)
+- [ ] Profile management APIs
+
+#### Android
+- [ ] Splash screen
+- [ ] Onboarding screens
+- [ ] Login screen
+- [ ] Register screen
+- [ ] OTP verification screen
+- [ ] Forgot password flow
+- [ ] Token storage (SharedPreferences/DataStore)
+- [ ] Auth interceptor for API calls
+- [ ] Profile screen
+- [ ] Edit profile screen
+- [ ] Change password screen
+
+#### Testing
+- [ ] Unit tests cho auth services
+- [ ] Integration tests cho auth flow
+- [ ] Android UI tests cho login/register
+
+**Deliverables:**
+- ✅ Complete authentication system
+- ✅ User có thể đăng ký, đăng nhập, quản lý profile
+- ✅ Token-based authorization working end-to-end
+
+---
+
+### Phase 3: Core Business Logic - Trip & Booking (3-4 tuần)
+
+#### Backend Entities & Repositories
+- [ ] BusOperator entity & repository
+- [ ] Bus entity (với sơ đồ ghế)
+- [ ] Route entity (tuyến đường)
+- [ ] Trip entity (chuyến xe)
+- [ ] Seat entity
+- [ ] Booking entity
+- [ ] Ticket entity
+- [ ] Passenger entity
+
+#### Backend APIs
+- [ ] Trip search API (filters, sorting, pagination)
+- [ ] Trip detail API
+- [ ] Available seats API
+- [ ] Seat hold/lock mechanism (Redis)
+- [ ] Create booking API
+- [ ] Booking validation
+- [ ] Cancel booking API
+- [ ] Get booking list/detail APIs
+- [ ] Trip schedule management APIs (for operators)
+
+#### Android
+- [ ] Home screen với search widget
+- [ ] Search screen
+- [ ] Search results with filters
+- [ ] Trip detail screen
+- [ ] Seat selection screen (Interactive seat map)
+- [ ] Pickup/dropoff selection
+- [ ] Passenger info form
+- [ ] Booking summary screen
+- [ ] My tickets screen
+- [ ] Ticket detail screen với QR code
+- [ ] Custom SeatMapView widget
+
+#### Business Logic
+- [ ] Seat availability checking
+- [ ] Seat hold timeout (15 phút)
+- [ ] Price calculation
+- [ ] Booking validation rules
+- [ ] Cancellation policy enforcement
+
+**Deliverables:**
+- ✅ Customers có thể tìm chuyến xe, chọn ghế, tạo booking
+- ✅ Interactive seat map hoạt động mượt mà
+- ✅ Booking được lưu vào database
+- ✅ Xem danh sách và chi tiết booking
+
+---
+
+### Phase 4: Payment Integration (2 tuần)
+
+#### Backend
+- [ ] Payment entity & repository
+- [ ] VNPay integration
+- [ ] MoMo integration
+- [ ] ZaloPay integration
+- [ ] Payment webhook handlers
+- [ ] Payment verification
+- [ ] Refund processing
+- [ ] Wallet entity & APIs
+- [ ] Transaction history APIs
+
+#### Android
+- [ ] Payment method selection screen
+- [ ] Payment processing screen
+- [ ] WebView for payment gateways
+- [ ] Payment result screen
+- [ ] Wallet screen
+- [ ] Top-up screen
+- [ ] Transaction history screen
+- [ ] Payment retry mechanism
+
+#### Testing
+- [ ] Payment gateway sandbox testing
+- [ ] Refund flow testing
+- [ ] Transaction consistency tests
+
+**Deliverables:**
+- ✅ Complete payment integration với 3 payment gateways
+- ✅ Thanh toán thành công → ticket được issue
+- ✅ Hoàn tiền working properly
+- ✅ Ví điện tử functional
+
+---
+
+### Phase 5: Real-time Tracking & Notifications (2 tuần)
+
+#### Backend
+- [ ] WebSocket configuration
+- [ ] Trip location tracking service
+- [ ] Location update API (từ driver app)
+- [ ] ETA calculation
+- [ ] Firebase Cloud Messaging setup
+- [ ] Notification entity & repository
+- [ ] Notification service (Email, SMS, Push)
+- [ ] Notification templates
+- [ ] Scheduled notifications (nhắc nhở trước chuyến)
+
+#### Android
+- [ ] Trip tracking screen với Google Maps
+- [ ] Real-time location updates via WebSocket
+- [ ] FCM integration
+- [ ] Notification handler
+- [ ] Notification settings screen
+- [ ] In-app notification list
+- [ ] Deep linking từ notifications
+
+#### Scheduled Jobs
+- [ ] Booking expiration scheduler
+- [ ] Trip reminder scheduler (2h trước chuyến)
+- [ ] Seat release scheduler
+- [ ] Payment timeout scheduler
+
+**Deliverables:**
+- ✅ Real-time tracking hoạt động trên bản đồ
+- ✅ Push notifications cho các events quan trọng
+- ✅ Email/SMS notifications
+- ✅ Scheduled jobs running correctly
+
+---
+
+### Phase 6: Promotions & Loyalty Program (2 tuần)
+
+#### Backend
+- [ ] Promotion entity & repository
+- [ ] Voucher entity
+- [ ] LoyaltyPoints entity
+- [ ] Promotion service
+- [ ] Apply voucher logic
+- [ ] Loyalty points calculation
+- [ ] Referral program
+- [ ] Cashback mechanism
+- [ ] Flash sale support
+
+#### Android
+- [ ] Promotions screen
+- [ ] Voucher list screen
+- [ ] Apply voucher in booking flow
+- [ ] Loyalty points screen
+- [ ] Rewards screen
+- [ ] Referral screen
+- [ ] Promotion banners in home screen
+
+**Deliverables:**
+- ✅ Voucher system working
+- ✅ Loyalty points accumulation
+- ✅ Referral program functional
+- ✅ Flash sales can be created and applied
+
+---
+
+### Phase 7: Reviews & Support (1-2 tuần)
+
+#### Backend
+- [ ] Review entity & repository
+- [ ] Rating system
+- [ ] Review moderation APIs
+- [ ] Support ticket entity
+- [ ] Help center content APIs
+- [ ] FAQ management
+
+#### Android
+- [ ] Write review screen
+- [ ] Reviews list screen
+- [ ] Help center screen
+- [ ] FAQ screen
+- [ ] Contact support screen
+- [ ] Chat support (basic)
+- [ ] Report issue screen
+
+**Deliverables:**
+- ✅ Review system hoạt động
+- ✅ Help center & FAQ accessible
+- ✅ Support ticketing system
+
+---
+
+### Phase 8: Operator Dashboard (2 tuần)
+
+#### Backend
+- [ ] Operator-specific APIs
+- [ ] Trip management APIs
+- [ ] Bus management APIs
+- [ ] Route management APIs
+- [ ] Revenue report APIs
+- [ ] Driver management APIs
+- [ ] Check-in API (QR code scanning)
+
+#### Android (Operator App hoặc separate screens)
+- [ ] Operator dashboard
+- [ ] Manage trips screen
+- [ ] Manage buses screen
+- [ ] Manage routes screen
+- [ ] Booking list for operator
+- [ ] Revenue reports
+- [ ] QR code scanner for check-in
+
+**Deliverables:**
+- ✅ Nhà xe có thể quản lý chuyến xe, xe, tài xế
+- ✅ QR check-in system
+- ✅ Revenue reports
+
+---
+
+### Phase 9: Admin Panel (2 tuần)
+
+#### Backend
+- [ ] Admin management APIs
+- [ ] System configuration APIs
+- [ ] Operator verification APIs
+- [ ] Commission management
+- [ ] System-wide reports
+- [ ] Content management APIs
+
+#### Web Admin Panel (Optional - có thể dùng Swagger tạm thời)
+- [ ] Dashboard
+- [ ] User management
+- [ ] Operator management
+- [ ] System settings
+- [ ] Reports & analytics
+
+**Deliverables:**
+- ✅ Admin có thể quản lý toàn bộ hệ thống
+- ✅ Operator verification workflow
+- ✅ System reports
+
+---
+
+### Phase 10: Testing, Optimization & Launch Prep (2-3 tuần)
+
+#### Testing
+- [ ] Comprehensive unit tests (Backend)
+- [ ] Integration tests (Backend)
+- [ ] API contract tests
+- [ ] Android unit tests
+- [ ] Android UI tests
+- [ ] End-to-end testing
+- [ ] Performance testing
+- [ ] Load testing
+- [ ] Security testing (OWASP)
+
+#### Optimization
+- [ ] Database indexing
+- [ ] Query optimization
+- [ ] Redis caching optimization
+- [ ] API response time optimization
+- [ ] Android app size optimization
+- [ ] Image optimization
+- [ ] ProGuard/R8 configuration
+
+#### Documentation
+- [ ] API documentation (Swagger)
+- [ ] User manual
+- [ ] Operator manual
+- [ ] Admin manual
+- [ ] Deployment guide
+- [ ] Troubleshooting guide
+
+#### DevOps
+- [ ] Production environment setup
+- [ ] CI/CD pipeline completion
+- [ ] Monitoring setup (Prometheus/Grafana)
+- [ ] Logging setup (ELK Stack)
+- [ ] Backup strategy
+- [ ] Disaster recovery plan
+
+#### Launch Preparation
+- [ ] Beta testing với real users
+- [ ] Bug fixes from beta
+- [ ] Performance tuning
+- [ ] Security audit
+- [ ] Play Store submission preparation
+- [ ] Marketing materials
+
+**Deliverables:**
+- ✅ Production-ready application
+- ✅ Comprehensive test coverage
+- ✅ Documentation complete
+- ✅ App submitted to Play Store
+- ✅ Backend deployed to production
+
+---
+
+### Phase 11: Post-Launch & Maintenance
+
+#### Monitoring & Support
+- [ ] Monitor server health
+- [ ] Monitor app crashes
+- [ ] User feedback collection
+- [ ] Bug tracking & fixes
+- [ ] Performance monitoring
+
+#### Enhancements
+- [ ] Feature improvements based on feedback
+- [ ] A/B testing for key features
+- [ ] New payment methods
+- [ ] Additional languages
+- [ ] Advanced analytics
+
+#### Marketing Features
+- [ ] Push notification campaigns
+- [ ] In-app messaging
+- [ ] Seasonal promotions
+- [ ] Partnership integrations
+
+**Deliverables:**
+- ✅ Stable production system
+- ✅ Continuous improvement based on metrics
+- ✅ Growing user base
+
+---
+
+## Ước tính thời gian tổng thể
+
+| Phase | Duration | Team Size |
+|-------|----------|-----------|
+| Phase 1: Foundation | 2-3 tuần | 2-3 devs |
+| Phase 2: Authentication | 2 tuần | 2 devs |
+| Phase 3: Core Business Logic | 3-4 tuần | 3-4 devs |
+| Phase 4: Payment | 2 tuần | 2 devs |
+| Phase 5: Real-time & Notifications | 2 tuần | 2 devs |
+| Phase 6: Promotions & Loyalty | 2 tuần | 1-2 devs |
+| Phase 7: Reviews & Support | 1-2 tuần | 1-2 devs |
+| Phase 8: Operator Dashboard | 2 tuần | 1-2 devs |
+| Phase 9: Admin Panel | 2 tuần | 1-2 devs |
+| Phase 10: Testing & Launch Prep | 2-3 tuần | Full team |
+| **TOTAL** | **20-26 tuần** | **~5 months** |
+
+**Lưu ý:** Thời gian có thể thay đổi tùy theo:
+- Kích thước team
+- Kinh nghiệm của team
+- Độ phức tạp thực tế
+- Thay đổi requirements
+- Issues không lường trước
+
+---
+
+## Tech Stack Summary
+
+### Backend
+```
+Spring Boot 3.2.x + Java 17
+MySQL 8.0 + Redis 7.x + RabbitMQ 3.x
+Spring Security 6 + JWT
+Spring Data JPA (Hibernate)
+WebSocket (STOMP)
+Swagger/OpenAPI 3
+Docker & Docker Compose
+```
+
+### Android
+```
+Java 11+ (Android SDK 26-34)
+MVVM Architecture
+Hilt (DI)
+Retrofit 2 + OkHttp
+RxJava 3
+Room Database
+Glide
+Navigation Component
+Material Design 3
+Firebase (Auth, FCM)
+Google Maps
+```
+
+### Third-party Services
+```
+Payment: VNPay, MoMo, ZaloPay
+SMS: Twilio/ESMS
+Email: SendGrid/AWS SES
+Push: Firebase Cloud Messaging
+Maps: Google Maps Android API
+Storage: Cloudinary/AWS S3
+```
+
+---
+
+## Priorities & Must-Have Features for MVP
+
+### Highest Priority (MVP Core)
+1. ✅ Authentication (Login/Register)
+2. ✅ Search trips
+3. ✅ View trip details
+4. ✅ Select seats
+5. ✅ Create booking
+6. ✅ Payment (ít nhất 1 gateway)
+7. ✅ View tickets với QR code
+8. ✅ Basic notifications
+
+### Medium Priority (Launch Features)
+1. Trip tracking
+2. Promotions & vouchers
+3. Wallet
+4. Reviews
+5. Booking cancellation & refund
+6. Help center
+
+### Lower Priority (Post-Launch)
+1. Loyalty program
+2. Referral program
+3. Chat support
+4. Advanced analytics
+5. A/B testing
+
+---
 
 ---
 
